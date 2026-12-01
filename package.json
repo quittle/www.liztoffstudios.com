@@ -10,7 +10,7 @@
     "deploy": "npm run build && ./scripts/deploy"
   },
   "dependencies": {
-    "astro": "^7.4.4",
+    "astro": "^7.4.13",
     "s3-upload-custom-resource-lambda-layer": "^1.2.3"
   }
 }
