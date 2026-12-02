@@ -24,6 +24,11 @@ Resources:
     Type: AWS::S3::Bucket
     Properties:
       BucketName: !Join ["", [!Ref RootDomain, !Ref StackNameSuffix]]
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
   WebsiteBucketPolicy:
     Type: AWS::S3::BucketPolicy
     Properties:
@@ -39,7 +44,10 @@ Resources:
               - !Join ["", [!GetAtt WebsiteBucket.Arn, "/*"]]
               - !GetAtt WebsiteBucket.Arn
             Principal:
-              CanonicalUser: !GetAtt CloudFrontOriginAccessIdentity.S3CanonicalUserId
+              Service: cloudfront.amazonaws.com
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${CloudFrontDistribution}"
 
   # Deployment
   S3UploadLambdaLayer:
@@ -73,12 +81,9 @@ Resources:
         Origins:
           - DomainName: !GetAtt WebsiteBucket.DomainName
             Id: S3
+            OriginAccessControlId: !GetAtt CloudFrontOriginAccessControl.Id
             S3OriginConfig:
-              OriginAccessIdentity:
-                !Join [
-                  "",
-                  ["origin-access-identity/cloudfront/", !Ref CloudFrontOriginAccessIdentity],
-                ]
+              OriginAccessIdentity: ""
         Enabled: true
         DefaultRootObject: "index.html"
         CustomErrorResponses:
@@ -99,11 +104,14 @@ Resources:
           AcmCertificateArn: !Ref DomainWildcardCertificate
           MinimumProtocolVersion: TLSv1.2_2021
           SslSupportMethod: sni-only
-  CloudFrontOriginAccessIdentity:
-    Type: AWS::CloudFront::CloudFrontOriginAccessIdentity
+  CloudFrontOriginAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
     Properties:
-      CloudFrontOriginAccessIdentityConfig:
-        Comment: !Ref RootDomain
+      OriginAccessControlConfig:
+        Name: !Ref RootDomain
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
 
   # Certificate
   DomainWildcardCertificate:
