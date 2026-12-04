@@ -63,6 +63,9 @@ Resources:
       MemorySize: 10240
       Timeout: 180
       Runtime: nodejs26.x
+      Description: !Sub "Uploads ${RootDomain} website files to S3"
+      Tags:
+        Name: !Sub "${RootDomain}-s3-upload"
       Policies:
         - S3CrudPolicy:
             BucketName: !Ref WebsiteBucket
@@ -78,6 +81,7 @@ Resources:
     Type: AWS::CloudFront::Distribution
     Properties:
       DistributionConfig:
+        Comment: !Sub "${RootDomain} website"
         Origins:
           - DomainName: !GetAtt WebsiteBucket.DomainName
             Id: S3
@@ -104,11 +108,15 @@ Resources:
           AcmCertificateArn: !Ref DomainWildcardCertificate
           MinimumProtocolVersion: TLSv1.2_2021
           SslSupportMethod: sni-only
+      Tags:
+        - Key: Name
+          Value: !Ref RootDomain
   CloudFrontOriginAccessControl:
     Type: AWS::CloudFront::OriginAccessControl
     Properties:
       OriginAccessControlConfig:
         Name: !Ref RootDomain
+        Description: !Sub "Origin access control for ${RootDomain} website"
         OriginAccessControlOriginType: s3
         SigningBehavior: always
         SigningProtocol: sigv4
