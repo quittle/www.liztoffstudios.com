@@ -26,6 +26,7 @@ jobs:
       - name: Full Build
         run: |
           npm ci
+          npm run check-all
           npm run build
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v6.3.1
