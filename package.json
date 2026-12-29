@@ -17,5 +17,8 @@
   },
   "devDependencies": {
     "@aws/cloudformation-validate": "^1.17.1"
+  },
+  "overrides": {
+    "domutils": "4.1.0"
   }
 }
