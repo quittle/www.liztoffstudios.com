@@ -12,7 +12,7 @@
     "check-all": "npm run test"
   },
   "dependencies": {
-    "astro": "^7.4.13",
+    "astro": "^7.5.4",
     "s3-upload-custom-resource-lambda-layer": "^1.4.0"
   },
   "devDependencies": {
