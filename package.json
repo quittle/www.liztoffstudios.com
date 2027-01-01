@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "astro": "^7.5.4",
-    "s3-upload-custom-resource-lambda-layer": "^1.4.0"
+    "s3-upload-custom-resource-lambda-layer": "^1.5.0"
   },
   "devDependencies": {
     "@aws/cloudformation-validate": "^1.18.0"
