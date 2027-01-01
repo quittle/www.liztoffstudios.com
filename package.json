@@ -16,6 +16,6 @@
     "s3-upload-custom-resource-lambda-layer": "^1.4.0"
   },
   "devDependencies": {
-    "@aws/cloudformation-validate": "^1.17.1"
+    "@aws/cloudformation-validate": "^1.18.0"
   }
 }
